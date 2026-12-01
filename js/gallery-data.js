@@ -18,6 +18,13 @@ window.GALLERY_ITEMS = [
     link: "https://doi.org/10.1038/s41557-026-02248-w",
   },
   {
+    src: "images/gallery/cover-natchem-2026.webp",
+    aspect: 440 / 587,
+    title: "Cover · Nat. Chem. 2026",
+    caption: "Frameworks from ionic clusters: Ionic clusters as high-connectivity secondary building units for crystalline porous organic salts. Nature Chemistry, Vol. 18, No. 12.",
+    link: "https://doi.org/10.1038/s41557-026-02248-w",
+  },
+  {
     src: "images/gallery/cover-accounts-2024.webp",
     aspect: 827 / 1100,
     title: "Cover · Acc. Chem. Res. 2024",

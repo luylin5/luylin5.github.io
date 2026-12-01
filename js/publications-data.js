@@ -84,6 +84,8 @@ window.PUBLICATIONS = [
     "year": 2026,
     "doi": "10.1038/s41557-026-02248-w",
     "venue": "Nat. Chem.",
+    "volume": "18",
+    "pages": "2033-2041",
     "selected": true,
     "toc": "images/toc/natchem-2026.webp",
     "pdf": "papers/2026-nat-chem-ionic-clusters.pdf"
