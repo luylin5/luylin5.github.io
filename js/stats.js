@@ -19,6 +19,8 @@
   // ---- floating button + panel ----
   const wrap = document.createElement("div");
   wrap.className = "stats";
+  // hidden from visitors; the button only shows when the address ends in ?stats (visits are counted either way)
+  wrap.hidden = !new URLSearchParams(location.search).has("stats");
   wrap.innerHTML = `
     <button type="button" class="stats-btn" aria-expanded="false" aria-controls="stats-panel" title="Site statistics">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
