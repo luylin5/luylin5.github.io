@@ -64,8 +64,10 @@
       if (count) {
         // label by tag, or by release name when the tag carries no version (e.g. "PXRD")
         const label = (x) => (/\d/.test(x.tag) ? x.tag : x.name || x.tag);
+        // skip auto-updater files (latest.yml, *.blockmap): the app fetches those, not people
+        const human = (a) => !/\.(blockmap|ya?ml)$/i.test(a.name);
         const show = (extra = {}) => {
-          const per = all.map((x) => [label(x), x.assets.reduce((s, a) => s + a.n, 0) + (extra[x.tag] || 0)]);
+          const per = all.map((x) => [label(x), x.assets.filter(human).reduce((s, a) => s + a.n, 0) + (extra[x.tag] || 0)]);
           const total = per.reduce((s, [, n]) => s + n, 0);
           count.textContent = `⬇ ${total.toLocaleString("en")} download${total === 1 ? "" : "s"}`;
           count.title = per.map(([tag, n]) => `${tag}: ${n.toLocaleString("en")}`).join("\n");
