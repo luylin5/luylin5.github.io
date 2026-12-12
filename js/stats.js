@@ -1,20 +1,20 @@
-// Visitor statistics via GoatCounter (cookie-free, no personal data → no consent banner).
-// Loads the counting script and adds a small stats button in the bottom-right corner that
-// shows the total visit count and links to the public GoatCounter dashboard.
-//
-// Setup (once): sign up at https://www.goatcounter.com/signup with the code below, then in
-// the GoatCounter settings enable "Allow adding visitor counts on your website" (for the
-// total shown in the panel) and make the dashboard viewable by anyone (for the full stats).
+// Visitor statistics, counted by the site's own counter (cookie-free, no personal data → no consent banner).
+// Each page view is sent to hello.luyulin.com (a Cloudflare Worker, kept in the private-space repository),
+// which stores the page, the referring site, country, browser, system, screen class and language, and never
+// the IP address. A small stats button in the bottom-right corner (only with ?stats in the address) shows
+// the total visit count and links to the full statistics, which are private (me.luyulin.com/stats/).
 (() => {
-  const GOATCOUNTER = "yulinlu"; // ← your GoatCounter code: https://<code>.goatcounter.com
-  const base = `https://${GOATCOUNTER}.goatcounter.com`;
+  const COUNTER = "https://hello.luyulin.com";
+  const FULL = "https://me.luyulin.com/stats/";
 
-  // counting script (it ignores localhost, so local previews are not counted)
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = "https://gc.zgo.at/count.js";
-  s.dataset.goatcounter = `${base}/count`;
-  document.head.appendChild(s);
+  // count this page view (local previews and automated browsers are not counted)
+  if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && location.protocol === "https:" && !navigator.webdriver) {
+    const body = JSON.stringify({ p: location.pathname, r: document.referrer, w: screen.width, l: navigator.language });
+    try {
+      // text/plain keeps it a simple request: no preflight, and it still goes out if the page is closed at once
+      fetch(`${COUNTER}/v`, { method: "POST", body, headers: { "Content-Type": "text/plain" }, keepalive: true, credentials: "omit" }).catch(() => {});
+    } catch {}
+  }
 
   // ---- floating button + panel ----
   const wrap = document.createElement("div");
@@ -29,10 +29,10 @@
     <div class="stats-panel" id="stats-panel" role="dialog" aria-label="Site statistics" hidden>
       <p class="stats-title">Site statistics</p>
       <p class="stats-total"><span class="stats-num">—</span><span class="stats-unit">visits so far</span></p>
-      <a class="stats-link" href="${base}" target="_blank" rel="noopener">
+      <a class="stats-link" href="${FULL}" target="_blank" rel="noopener">
         Full statistics →<small>visitor locations, daily visitors, referrers, devices</small>
       </a>
-      <p class="stats-note">Privacy-friendly: no cookies, no personal data (GoatCounter).</p>
+      <p class="stats-note">Privacy-friendly: no cookies, no personal data.</p>
       <div class="stats-app" hidden>
         <p class="stats-title">Crystery users</p>
         <p class="stats-total"><span class="stats-num stats-app-num">—</span><span class="stats-unit">users</span></p>
@@ -49,9 +49,9 @@
   async function loadTotal() {
     loaded = true;
     try {
-      const r = await fetch(`${base}/counter/TOTAL.json`);
+      const r = await fetch(`${COUNTER}/total`);
       if (!r.ok) throw new Error(r.status);
-      num.textContent = (await r.json()).count;
+      num.textContent = (await r.json()).visits.toLocaleString("en");
     } catch {
       num.textContent = "—";
       wrap.querySelector(".stats-unit").textContent = "count not available yet";
