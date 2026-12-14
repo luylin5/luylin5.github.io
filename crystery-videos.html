@@ -70,7 +70,8 @@
       <p class="lede" data-t="lede">看 Crystery 怎么用：从打开一个结构到渲染出图，以及让 AI 助手在 Crystery 里画图、写插件。</p>
       <div class="tool-actions" style="margin-top:22px">
         <a class="btn btn-primary" href="https://github.com/luylin5/Crystery-release/releases/latest" data-t="get">下载 Crystery</a>
-        <a class="btn btn-primary" href="https://dl.luyulin.com/V0.7.2/Crystery-0.7.2-setup-download-this.exe" data-mirror-latest data-t="mirror">国内下载</a>
+        <a class="btn btn-primary" href="https://dl.luyulin.com/V0.8.0/Crystery-0.8.0-setup-download-this.exe" data-mirror-latest="setup-download-this.exe" data-t="mirror">国内下载（Windows）</a>
+        <a class="btn btn-primary" href="https://dl.luyulin.com/V0.8.0/Crystery-0.8.0-mac-arm64.dmg" data-mirror-latest="mac-arm64.dmg" data-t="mirrorMac">国内下载（Mac，Apple 芯片）</a>
       </div>
     </section>
 
@@ -137,10 +138,10 @@
     const TEXT = {
       zh: { eyebrow: "Crystery · 视频", title: "Crystery 视频", tools: "工具", manual: "使用手册",
             lede: "看 Crystery 怎么用：从打开一个结构到渲染出图，以及让 AI 助手在 Crystery 里画图、写插件。",
-            get: "下载 Crystery", mirror: "国内下载", more: "更多教程会陆续放在这里。", download: "下载高清 MP4", docTitle: "Crystery 视频" },
+            get: "下载 Crystery", mirror: "国内下载（Windows）", mirrorMac: "国内下载（Mac，Apple 芯片）", more: "更多教程会陆续放在这里。", download: "下载高清 MP4", docTitle: "Crystery 视频" },
       en: { eyebrow: "Crystery · Videos", title: "Crystery videos", tools: "Tools", manual: "Manual",
             lede: "See Crystery at work: from opening a structure to a rendered figure, and an AI assistant drawing and writing plugins in Crystery.",
-            get: "Download Crystery", mirror: "China mirror", more: "More tutorials will be added here.", download: "Download the HD MP4", docTitle: "Crystery videos" }
+            get: "Download Crystery", mirror: "China mirror (Windows)", mirrorMac: "China mirror (Mac, Apple silicon)", more: "More tutorials will be added here.", download: "Download the HD MP4", docTitle: "Crystery videos" }
     };
 
     const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -185,7 +186,7 @@
     fetch("https://api.github.com/repos/luylin5/Crystery-release/releases/latest").then((r) => (r.ok ? r.json() : null)).then((r) => {
       const tag = r && r.tag_name, ver = tag && (tag.match(/\d+(\.\d+)+/) || [])[0];
       if (!ver) return;
-      for (const a of document.querySelectorAll("[data-mirror-latest]")) a.href = `https://dl.luyulin.com/${tag}/Crystery-${ver}-setup-download-this.exe`;
+      for (const a of document.querySelectorAll("[data-mirror-latest]")) a.href = `https://dl.luyulin.com/${tag}/Crystery-${ver}-${a.dataset.mirrorLatest || "setup-download-this.exe"}`;
     }).catch(() => {});
   })();
   </script>

@@ -137,7 +137,7 @@
           <img class="tool-icon" src="images/tools/crystery-icon.png" alt="" width="56" height="56">
           <div>
             <h3>Crystery <span class="tool-sub">Crystal structure viewer &amp; renderer</span></h3>
-            <p class="tool-meta"><span data-release="version">v0.6.0</span> · Windows 10/11 (64-bit) · Free to use<span data-release="date"></span></p>
+            <p class="tool-meta"><span data-release="version">v0.8.0</span> · Windows 10/11 (64-bit) · macOS 12+ (Apple silicon) · Free to use<span data-release="date"></span></p>
           </div>
         </header>
 
@@ -169,8 +169,16 @@
         </ul>
 
         <div class="tool-actions">
-          <a class="btn btn-primary" data-asset="setup" data-keep-href href="https://github.com/luylin5/Crystery-release/releases/">Download installer <span>163 MB</span></a>
-          <a class="btn btn-primary" data-mirror="https://dl.luyulin.com/{tag}/Crystery-{version}-setup-download-this.exe" href="https://dl.luyulin.com/V0.7.2/Crystery-0.7.2-setup-download-this.exe">国内下载 China mirror</a>
+          <div class="tool-dl-row">
+            <span class="tool-dl-os">Windows</span>
+            <a class="btn btn-primary" data-asset="setup" data-keep-href href="https://github.com/luylin5/Crystery-release/releases/">Download installer <span>200 MB</span></a>
+            <a class="btn btn-primary" data-mirror="https://dl.luyulin.com/{tag}/Crystery-{version}-setup-download-this.exe" href="https://dl.luyulin.com/V0.8.0/Crystery-0.8.0-setup-download-this.exe">国内下载 China mirror</a>
+          </div>
+          <div class="tool-dl-row">
+            <span class="tool-dl-os">Mac <small>Apple silicon</small></span>
+            <a class="btn btn-primary" data-asset="mac-arm64.dmg" href="https://github.com/luylin5/Crystery-release/releases/download/V0.8.0/Crystery-0.8.0-mac-arm64.dmg">Download .dmg <span>239 MB</span></a>
+            <a class="btn btn-primary" data-mirror="https://dl.luyulin.com/{tag}/Crystery-{version}-mac-arm64.dmg" href="https://dl.luyulin.com/V0.8.0/Crystery-0.8.0-mac-arm64.dmg">国内下载 China mirror</a>
+          </div>
           <span class="dl-count" data-release="downloads" data-mirror-stats="https://stats.luyulin.com/public" hidden></span>
           <span class="dl-count" data-usage="https://stats.luyulin.com/public" hidden></span>
           <a class="btn btn-ghost" href="crystery-videos.html">Videos 视频 →</a>
@@ -180,6 +188,8 @@
         <p class="tool-note">
           Mitsuba renders faster with an NVIDIA GPU and falls back to the CPU without one.
           Builds are not code-signed, so Windows SmartScreen may ask you to confirm (“More info → Run anyway”).
+          On a Mac (M1 or later), drag Crystery into Applications; the first time, right-click it › Open, or click “Open Anyway” in System Settings › Privacy &amp; Security
+          (if macOS says it is damaged, run <code>xattr -cr /Applications/Crystery.app</code> in Terminal). The Mac app does not update itself yet: download new versions here.
           If Crystery helps with a paper, a mention in the SI is much appreciated.
         </p>
       </article>
